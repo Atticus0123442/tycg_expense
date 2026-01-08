@@ -1,0 +1,310 @@
+/* @import 'tailwindcss'; */
+/* 因應樣式設計，先取消 Preflight 的引用 */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+:root {
+    --primary-color: #1976d2;
+    --primary-light: #42a5f5;
+    --primary-dark: #1565c0;
+
+
+    /* 類型顏色變數 */
+    --bot-bg: #e3f2fd;
+    --bot-color: #1565c0;
+    --bot-border: #EFE0CC;
+
+    --rot-bg: #f3e5f5;
+    --rot-color: #7b1fa2;
+    --rot-border: #ce93d8;
+
+    --ot-bg: #e8f5e8;
+    --ot-color: #2e7d32;
+    --ot-border: #a5d6a7;
+
+    --otr-bg: #FFF2E1;
+    --otr-color: #F38837;
+    --otr-border: #EFE0CC;
+
+    --otpip-bg: #fce4ec;
+    --otpip-color: #c2185b;
+    --otpip-border: #f8bbd9;
+
+    /* 狀態顏色 */
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --info-color: #2196f3;
+/* 其他顏色變數 */
+    --primary-color: #FBA854;
+    --primary-light: #FFFAF3;
+    --primary-dark: #FBA854;
+    --secondary-color: #2196f3;
+    --secondary-color-light: #3da1f2;
+    --accent-color: #fba854;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --error-color: #f44336;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --background-color: #f5f5f5;
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --hover-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --accent-color-light: #fdbc5a;
+    --card-background: #ffffff;
+    --text-light: #90a4ae;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --header-bg: #F4A259;
+    --header-hover-bg: #f49541;
+    --header-text: #FFFFFF;
+    --row-bg: #FFFCF7;
+    --row-hover-bg: #fcf4e6;
+    --row-text: #FFFFFF;
+    --tb-border-color: #F8D7B0;
+    --table-color:  #FFFFFF;
+
+
+}
+
+body {
+    font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+    background: var(--background-color);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Basic table css in ExpenseArrList.vue*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFAF3 0% 0% no-repeat padding-box;
+}
+
+thead {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    text-align: left;
+    font: normal normal bold 14px/19px Microsoft JhengHei;
+    letter-spacing: 0.48px;
+    color: var(--header-text);
+    background: var(--header-bg) 0% 0% no-repeat padding-box;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-align: left;
+    font: normal normal bold 14px/19px Microsoft JhengHei;
+    letter-spacing: 0.48px;
+    color: var(--header-text);
+    background: var(--header-bg) 0% 0% no-repeat padding-box;
+}
+th :hover {
+    background: var(--header-hover-bg);
+}
+
+tbody tr {
+    background: #FFFAF3 0% 0% no-repeat padding-box;
+    border-bottom: 1px solid var(--tb-border-color);
+    transition: var(--transition);
+}
+
+tbody tr:hover {
+    background: #fcf4e6;
+}
+
+td {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+td:hover {
+    padding: 16px;
+    font-size: 14px;
+    
+    /* color: var(--text-primary); */
+}
+
+@layer components {
+    /* CSS for search and reset button */
+    .btn-search-reset-share {
+        @apply py-3 px-6 rounded-lg text-[14px] font-semibold flex items-center gap-2 h-[48px] transition-[var(--transition)] cursor-pointer;
+    }
+
+    /* CSS for type buttons */
+    .type-btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--card-background);
+        color: var(--text-secondary);
+        border: 2px solid var(--border-color);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .type-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(25, 118, 210, 0.1), transparent);
+        transition: var(--transition);
+    }
+
+    .type-btn:hover::before {
+        left: 100%;
+    }
+
+    .type-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* 類型徽章樣式 */
+    .type-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid;
+        transition: var(--transition);
+    }
+
+    .type-badge.bot {
+        background: var(--bot-bg);
+        color: var(--bot-color);
+        border-color: var(--bot-border);
+    }
+    
+    .type-badge.rot {
+        background: var(--rot-bg);
+        color: var(--rot-color);
+        border-color: var(--rot-border);
+    }
+    
+    .type-badge.ot {
+        background: var(--ot-bg);
+        color: var(--ot-color);
+        border-color: var(--ot-border);
+    }
+    
+    .type-badge.otr {
+        background: var(--otr-bg);
+        color: var(--otr-color);
+        border-color: var(--otr-border);
+    }
+    
+    .type-badge.otpip {
+        background: var(--otpip-bg);
+        color: var(--otpip-color);
+        border-color: var(--otpip-border);
+    }
+
+    /* 執行率樣式 */
+    .execution-rate {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .execution-rate.high {
+        background: rgba(76, 175, 80, 0.1);
+        color: var(--success-color);
+        border: 1px solid rgba(76, 175, 80, 0.3);
+    }
+
+    .execution-rate.medium {
+        background: rgba(255, 152, 0, 0.1);
+        color: var(--warning-color);
+        border: 1px solid rgba(255, 152, 0, 0.3);
+    }
+
+    .execution-rate.low {
+        background: rgba(244, 67, 54, 0.1);
+        color: var(--danger-color);
+        border: 1px solid rgba(244, 67, 54, 0.3);
+    }
+
+    .execution-rate.over {
+        background: rgba(244, 67, 54, 0.15);
+        color: var(--danger-color);
+        border: 2px solid var(--danger-color);
+        font-weight: 700;
+    }
+
+    .execution-rate.no-request {
+        background: rgba(158, 158, 158, 0.1);
+        color: var(--text-secondary);
+        border: 1px solid rgba(158, 158, 158, 0.3);
+    }
+
+    .execution-rate-icon {
+        font-size: 14px;
+    }
+
+    /* 編輯按鈕樣式 */
+    .btn-edit {
+        @apply
+         /*flex items-center gap-1  */
+        text-white border-none py-2 px-3.5
+        rounded-md cursor-pointer
+        text-xs font-semibold
+        transition-[var(--transition)]
+        hover:-translate-y-0.5
+        hover:shadow-[0_4px_12px_rgba(33,150,243,0.3)]
+        text-center
+    }
+
+    /* 分頁按鈕樣式 */
+    .pagination-button {
+        @apply bg-[var(--card-background)]
+        text-[var(--primary-color)]
+        border-2 border-[var(--border-color)]
+        py-2 px-4
+        rounded-md
+        cursor-pointer
+        text-sm font-semibold
+        transition-[var(--transition)]
+        enabled:hover:[&:not(.active)]:bg-[rgba(25,118,210,0.05)]
+        disabled:opacity-40 disabled:cursor-not-allowed
+    }
+
+    .pagination-button.active {
+        @apply bg-gradient-to-br from-[var(--primary-light)] to-[var(--primary-color)]
+        text-white
+        border-[var(--primary-color)]
+    }
+
+}
